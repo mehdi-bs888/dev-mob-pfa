@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodScore Designs</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D49A;
+      --gold-dark: #8B6914;
+      --obsidian: #0E0E0E;
+      --obsidian-2: #1A1A1A;
+      --obsidian-3: #242424;
+      --obsidian-4: #2E2E2E;
+      --cream: #F5F0E8;
+      --cream-2: #EDE5D5;
+      --muted: #8A8580;
+      --text-on-dark: #F0EBE1;
+      --accent-red: #C0392B;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', sans-serif;
+    }
+
+    body { background: #111; font-family: var(--font-sans); }
+
+    .wrapper {
+      padding: 20px 0 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      background: #111;
+    }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: -32px;
+    }
+
+    .phone {
+      width: 320px;
+      min-height: 620px;
+      border-radius: 40px;
+      background: var(--obsidian);
+      border: 1.5px solid #333;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.8), 0 0 0 1px #222 inset;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notch {
+      width: 100px;
+      height: 24px;
+      background: var(--obsidian);
+      border-radius: 0 0 16px 16px;
+      margin: 0 auto 0;
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 20px 0;
+      font-size: 10px;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-weight: 400;
+    }
+
+    .status-icons { display: flex; gap: 4px; align-items: center; }
+    .status-bar i { font-size: 12px; }
+
+    .gold-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 6px auto;
+    }
+
+    .home-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--obsidian);
+      padding: 0;
+    }
+
+    .home-hero {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .home-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 120px 120px at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(201,168,76,0.03) 30px, rgba(201,168,76,0.03) 31px);
+    }
+
+    .home-emblem {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      background: rgba(201,168,76,0.06);
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-emblem i { font-size: 34px; color: var(--gold); }
+
+    .home-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--text-on-dark);
+      letter-spacing: 1px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      line-height: 1.2;
+    }
+
+    .home-title span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .home-sub {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-location-pill {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--obsidian-3);
+      border: 0.5px solid #3A3A3A;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 11px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-location-pill i { font-size: 12px; color: var(--gold); }
+
+    .cta-btn {
+      margin-top: 24px;
+      width: 220px;
+      padding: 14px;
+      background: var(--gold);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--obsidian);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .radius-badge {
+      margin-top: 10px;
+      font-size: 10px;
+      color: #555;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-footer {
+      padding: 12px 20px 20px;
+      border-top: 0.5px solid #222;
+      display: flex;
+      justify-content: space-around;
+      background: var(--obsidian-2);
+    }
+
+    .footer-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-btn i { font-size: 18px; }
+    .footer-btn.active { color: var(--gold); }
+
+    .results-screen { flex: 1; display: flex; flex-direction: column; background: var(--obsidian); }
+
+    .results-header {
+      padding: 12px 20px 10px;
+      border-bottom: 0.5px solid #222;
+      background: var(--obsidian-2);
+    }
+
+    .results-header-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .results-header-top i { font-size: 18px; color: var(--gold); }
+
+    .results-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-on-dark);
+      flex: 1;
+    }
+
+    .results-count {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .sort-row {
+      display: flex;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .sort-chip {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 0.5px solid #333;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .sort-chip.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .results-list { flex: 1; overflow: hidden; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+
+    .restaurant-card {
+      background: var(--obsidian-3);
+      border-radius: 10px;
+      border: 0.5px solid #333;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rank-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .rank-badge.top { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+
+    .card-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--obsidian-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .card-info { flex: 1; min-width: 0; }
+
+    .card-name {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-on-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+
+    .card-rating { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--gold); }
+    .card-rating i { font-size: 10px; }
+
+    .card-reviews { font-size: 10px; color: var(--muted); }
+
+    .card-score {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .classification-badge {
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .badge-excellent { background: rgba(201,168,76,0.15); color: var(--gold); border: 0.5px solid rgba(201,168,76,0.3); }
+    .badge-good { background: rgba(63,140,90,0.12); color: #6DBF8A; border: 0.5px solid rgba(63,140,90,0.3); }
+    .badge-average { background: rgba(138,133,128,0.12); color: var(--muted); border: 0.5px solid #3A3A3A; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <p class="section-label">01 — Home Screen</p>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <i aria-hidden="true"></i>
+          <i aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="notch"></div>
+      <div class="home-screen">
+        <div class="home-hero">
+          <div class="home-bg-pattern"></div>
+          <div class="home-emblem"></div>
+          <div class="home-title">Food<span>Score</span></div>
+          <div class="home-sub">Culinary Intelligence</div>
+          <div class="gold-line"></div>
+          <div class="home-location-pill">Casablanca, MA · GPS Active</div>
+          <div class="cta-btn">Discover Nearby</div>
+          <div class="radius-badge">Within 5 km radius · 24 venues found</div>
+        </div>
+        <div class="home-footer">
+          <div class="footer-btn active">Home</div>
+          <div class="footer-btn">Results</div>
+          <div class="footer-btn">Settings</div>
+          <div class="footer-btn">Account</div>
+        </div>
+      </div>
+    </div>
+    <p class="section-label">02 — Results Screen</p>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons"></div>
+      </div>
+      <div class="notch"></div>
+      <div class="results-screen">
+        <div class="results-header">
+          <div class="results-header-top">
+            <div class="results-title">Nearby Venues</div>
+            <div class="results-count">24 found</div>
+          </div>
+          <div class="sort-row">
+            <div class="sort-chip active">Score</div>
+            <div class="sort-chip">Rating</div>
+            <div class="sort-chip">Distance</div>
+            <div class="sort-chip">Reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

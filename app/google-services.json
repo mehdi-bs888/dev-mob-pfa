@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "993934606420",
+    "project_id": "foodscore-f5cf1",
+    "storage_bucket": "foodscore-f5cf1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:993934606420:android:43b8253ad56d75b8c1adc1",
+        "android_client_info": {
+          "package_name": "com.example.foodscore_bsaila"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB28vA19SIIjwFtpqxhd8f185gcI-1XmMM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
