@@ -49,5 +49,8 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
       - name: Run Android unit tests and build
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
