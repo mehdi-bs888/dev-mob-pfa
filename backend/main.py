@@ -6,6 +6,11 @@ import json
 
 app = FastAPI()
 
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
 # Ollama local address
 OLLAMA_BASE_URL = "http://127.0.0.1:11434"
 OLLAMA_API_URL = f"{OLLAMA_BASE_URL}/api/generate"
